@@ -1,0 +1,22 @@
+<Mod xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://gitee.com/SC-SPM/SurvivalcraftApi/raw/SCAPI1.9/Survivalcraft/Content/Assets/Database.xsd">
+  <!-- Rhino: add the bomb component and make it much faster. -->
+  <EntityTemplate Name="Rhino" Guid="4d02fd7e-3054-4121-b2a5-787db985df5f">
+    <!-- Existing Locomotion member of Rhino; vanilla WalkSpeed is 5. Overrides it. -->
+    <MemberComponentTemplate Name="Locomotion" Guid="7e177c34-08a4-419f-a5ba-475d50278104">
+      <Parameter Name="WalkSpeed" Guid="3c36f163-9387-415b-8599-1acba8aad649" Value="15" Type="float"/>
+    </MemberComponentTemplate>
+    <!-- Existing ChaseBehavior member; vanilla ranges are 16. Rhinos notice you from further away. -->
+    <MemberComponentTemplate Name="ChaseBehavior" Guid="fb3635b3-b702-497b-953a-207972dd2fe6">
+      <Parameter Name="DayChaseRange" Guid="efdf0d42-89da-4b55-ba33-9ea31eb375bb" Value="40" Type="float"/>
+      <Parameter Name="NightChaseRange" Guid="cfcbe4fb-c2cd-4294-b2d2-5e2a3fa95b5c" Value="40" Type="float"/>
+    </MemberComponentTemplate>
+    <!-- New member: inherits the ComponentRhinoBomb template defined below. -->
+    <MemberComponentTemplate Name="RhinoBomb" Guid="6a1f0d0e-5b1c-4c1e-9a52-3d7b8f0c11a1" InheritanceParent="0b7c4e55-2d5a-4f43-8f0a-9c5e2a7d3b02"/>
+  </EntityTemplate>
+  <Folder Name="UCM" Guid="c3e8f1a4-7d2b-4a9e-b6f5-1e0d9c8a7b63">
+    <ComponentTemplate Name="ComponentRhinoBomb" Guid="0b7c4e55-2d5a-4f43-8f0a-9c5e2a7d3b02" InheritanceParent="b05700ed-7e4e-4679-98f5-b597f421496b">
+      <Parameter Name="Class" Guid="f2a6d9b1-3c4e-4d8a-a1b7-5e9c0d2f4a18" Value="Game.ComponentRhinoBomb" Type="string"/>
+      <Parameter Name="LoadOrder" Guid="9d4b7e2c-1a3f-4c6d-8e5b-7f0a2c9d1e34" Value="2147483647" Type="int"/>
+    </ComponentTemplate>
+  </Folder>
+</Mod>

@@ -1,5 +1,6 @@
 #!/bin/bash
-
-zip -9 -y -r -q UCM.scmod Assets/ icon.png modinfo.json FontSwap.dll
-
-# That's all. You thought it's gonna be more?
+# Needs the .NET 10 SDK. The csproj zips the build output (DLL + Assets + modinfo + icon) into an .scmod.
+set -e
+dotnet build UCM.csproj -c Release
+cp bin/Release/UCM.scmod ./UCM.scmod
+echo "Built ./UCM.scmod"

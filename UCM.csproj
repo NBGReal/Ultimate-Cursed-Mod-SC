@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <OutputType>Library</OutputType>
+        <RootNamespace>Game</RootNamespace>
+        <TargetFramework>net10.0</TargetFramework>
+        <AssemblyName>UCM</AssemblyName>
+        <Deterministic>true</Deterministic>
+        <LangVersion>preview</LangVersion>
+        <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+        <Nullable>disable</Nullable>
+        <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+        <GenerateDependencyFile>false</GenerateDependencyFile>
+        <DebugType>none</DebugType>
+        <OutputPath>bin\Release\</OutputPath>
+    </PropertyGroup>
+    <ItemGroup>
+        <PackageReference Include="SurvivalcraftAPI.Survivalcraft" Version="1.9.5.1"/>
+    </ItemGroup>
+    <ItemGroup>
+        <Compile Include="ComponentRhinoBomb.cs"/>
+        <None Update="modinfo.json" CopyToOutputDirectory="PreserveNewest"/>
+        <None Update="icon.png" CopyToOutputDirectory="PreserveNewest"/>
+        <None Update="Assets\**\*" CopyToOutputDirectory="PreserveNewest"/>
+    </ItemGroup>
+    <Target Name="PostBuild" AfterTargets="PostBuildEvent">
+        <PropertyGroup>
+            <PathOfScmod>$(TargetDir)..\UCM.scmod</PathOfScmod>
+        </PropertyGroup>
+        <ZipDirectory SourceDirectory="$(TargetDir)" DestinationFile="$(PathOfScmod)" Overwrite="true"/>
+        <Message Text="Created $(PathOfScmod)" Importance="high"/>
+    </Target>
+</Project>
