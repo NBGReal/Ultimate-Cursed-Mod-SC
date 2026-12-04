@@ -18,6 +18,7 @@
     </ItemGroup>
     <ItemGroup>
         <Compile Include="ComponentRhinoBomb.cs"/>
+        <Compile Include="UCMModLoader.cs"/>
         <None Update="modinfo.json" CopyToOutputDirectory="PreserveNewest"/>
         <None Update="icon.png" CopyToOutputDirectory="PreserveNewest"/>
         <None Update="Assets\**\*" CopyToOutputDirectory="PreserveNewest"/>
