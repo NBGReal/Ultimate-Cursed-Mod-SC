@@ -1,0 +1,10 @@
+<Mod xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://gitee.com/SC-SPM/SurvivalcraftApi/raw/SCAPI1.9/Survivalcraft/Content/Assets/Database.xsd">
+  <!-- Saddled camels use the plain camel's model and texture, so the saddle isn't drawn.
+       The creature is still "Camel_Saddled", so riding, steering and the saddle drop all still work. -->
+  <EntityTemplate Name="Camel_Saddled" Guid="3cfbb40d-b60f-4026-a2c9-d8f6ce5d3fe0">
+    <MemberComponentTemplate Name="FourLeggedModel" Guid="91fa08b5-00bb-4660-8bbc-ee8d8c01fc07">
+      <Parameter Name="ModelName" Guid="120c1b34-b973-4e71-b71e-ef45b6c89121" Value="Models/Camel" Type="string"/>
+      <Parameter Name="TextureOverride" Guid="1e037607-2cbf-4c4b-b4a8-d8e12399cc32" Value="Textures/Creatures/Camel" Type="string"/>
+    </MemberComponentTemplate>
+  </EntityTemplate>
+</Mod>

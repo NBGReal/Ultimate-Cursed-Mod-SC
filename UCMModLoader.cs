@@ -32,7 +32,34 @@ namespace Game {
         public override void __ModInitialize() {
             // Must be registered here, otherwise the hook is never called.
             ModsManager.RegisterHook("MenuPlayMusic", this);
+            ModsManager.RegisterHook("DecideLoot", this);
             Window.Frame += OnFrame;
+        }
+
+        // ---- Wolf loot ----
+        // Chance (0..1) that a dead wolf drops extra dirt, and how many full stacks when it does.
+        public const float WolfDirtChance = 0.3f;
+        public const int WolfDirtMinStacks = 2;
+        public const int WolfDirtMaxStacks = 4;
+
+        readonly Engine.Random m_lootRandom = new();
+
+        // Called when a creature's loot is decided (after its normal loot list was rolled).
+        public override void DecideLoot(ComponentLoot componentLoot, List<BlockDropValue> dropValues) {
+            // Spawned wolves use the templates "Wolf_Gray" and "Wolf_Coyote" (the plain "Wolf"
+            // template is only their shared base), so match every template named Wolf or Wolf_*.
+            // Werewolves ("Werewolf") are a separate creature and are not matched.
+            string template = componentLoot.Entity.ValuesDictionary.DatabaseObject.Name;
+            if (!(template == "Wolf" || template.StartsWith("Wolf_"))
+                || !m_lootRandom.Bool(WolfDirtChance)) {
+                return;
+            }
+            int dirt = Terrain.MakeBlockValue(DirtBlock.Index);
+            int stackSize = BlocksManager.Blocks[DirtBlock.Index].GetMaxStacking(dirt);
+            int stacks = m_lootRandom.Int(WolfDirtMinStacks, WolfDirtMaxStacks);
+            for (int i = 0; i < stacks; i++) {
+                dropValues.Add(new BlockDropValue { Value = dirt, Count = stackSize });
+            }
         }
 
         // Called by MusicManager whenever the menu wants a new track.
