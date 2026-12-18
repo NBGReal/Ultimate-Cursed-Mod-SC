@@ -20,6 +20,7 @@
         <Compile Include="ComponentRhinoBomb.cs"/>
         <Compile Include="UCMModLoader.cs"/>
         <Compile Include="SubsystemDiamondDirtBehavior.cs"/>
+        <Compile Include="ComponentClothingUCM.cs"/>
         <None Update="modinfo.json" CopyToOutputDirectory="PreserveNewest"/>
         <None Update="icon.png" CopyToOutputDirectory="PreserveNewest"/>
         <None Update="Assets\**\*" CopyToOutputDirectory="PreserveNewest"/>
