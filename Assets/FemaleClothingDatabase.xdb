@@ -1,0 +1,10 @@
+<Mod xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://gitee.com/SC-SPM/SurvivalcraftApi/raw/SCAPI1.9/Survivalcraft/Content/Assets/Database.xsd">
+  <!-- Player: use our ComponentClothing subclass (hides clothing on female players). -->
+  <EntityTemplate Name="Player" Guid="4be6c1c5-d65d-4537-8a8b-a391969e6dc2">
+    <!-- The existing Clothing member of Player. The Class parameter below gets a NEW Guid and the
+         same Name, which is how a member overrides a parameter it inherits from its template. -->
+    <MemberComponentTemplate Name="Clothing" Guid="e2ce8219-5742-406b-8488-55490ae5472a">
+      <Parameter Name="Class" Guid="9b151d5c-9e3b-4eaa-a9f2-f94c44500a67" Value="Game.ComponentClothingUCM" Type="string"/>
+    </MemberComponentTemplate>
+  </EntityTemplate>
+</Mod>

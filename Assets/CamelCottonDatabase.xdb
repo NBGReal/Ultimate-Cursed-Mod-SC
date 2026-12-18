@@ -1,0 +1,10 @@
+<Mod xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://gitee.com/SC-SPM/SurvivalcraftApi/raw/SCAPI1.9/Survivalcraft/Content/Assets/Database.xsd">
+  <!-- Camel: eat cotton too. Camel_Saddled inherits this from Camel. -->
+  <EntityTemplate Name="Camel" Guid="621a317e-478a-4623-9b47-6137dae37de9">
+    <!-- Existing EatPickableBehavior member of Camel. The Class parameter gets a NEW Guid and the same
+         Name, which is how a member overrides a parameter it inherits from its template. -->
+    <MemberComponentTemplate Name="EatPickableBehavior" Guid="794d2d28-a2a0-4908-aef6-2f33cae35b20">
+      <Parameter Name="Class" Guid="d54bd330-0edf-4b87-bc69-4c2be145d0a6" Value="Game.ComponentEatPickableBehaviorUCM" Type="string"/>
+    </MemberComponentTemplate>
+  </EntityTemplate>
+</Mod>

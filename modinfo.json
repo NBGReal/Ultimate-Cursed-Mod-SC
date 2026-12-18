@@ -1,11 +1,13 @@
 {
   "Name": "best modd free",
   "Version": "6.9",
-  "ApiVersion": "1.44",
+  "ApiVersion": "1.9.3",
   "Description": "svc3 download free no virus",
-  "ScVersion": "2.3.0.0",
+  "ScVersion": "2.4.0.0",
   "Link": "",
   "Author": "NBGReal",
   "PackageName": "ultimatecursedmod",
-  "Dependencies": []
+  "GameplayImpactLevel": "Break",
+  "NonPersistentMod": false,
+  "Dependencies": {}
 }

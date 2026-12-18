@@ -1,0 +1,8 @@
+<Mod xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://gitee.com/SC-SPM/SurvivalcraftApi/raw/SCAPI1.9/Survivalcraft/Content/Assets/Database.xsd">
+  <!-- Adds the diamond-ore-drops-dirt behavior to the Project. The Guid here must be the original ProjectTemplate's. -->
+  <ProjectTemplate Name="Project" Guid="85023bf8-1c90-4dd1-9442-e6c13691d078">
+    <MemberSubsystemTemplate Name="DiamondDirtBlockBehavior" Guid="71763b67-c5b1-45d2-8489-0dcbf47b120e" InheritanceParent="fefb9590-4972-4893-b02a-76063611b745">
+      <Parameter Name="Class" Guid="5fe59a39-28d4-4ad0-acb4-d7fbc422faba" Value="Game.SubsystemDiamondDirtBehavior" Type="string"/>
+    </MemberSubsystemTemplate>
+  </ProjectTemplate>
+</Mod>
